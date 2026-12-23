@@ -1,0 +1,945 @@
+/* Rajeev Bearings, Jaipur
+   Yellow #ffcf1a, blue #1747a6, navy #0c1f3f, light grey #f0f3f6 */
+
+/* ===== Basics ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: white;
+  color: #0c1f3f;
+  font-family: "Barlow", Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+}
+
+h1 {
+  font-size: 104px;
+}
+
+h2 {
+  font-size: 62px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0 0 18px 0;
+  max-width: 600px;
+}
+
+a {
+  color: #0c1f3f;
+  font-weight: 600;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #1747a6;
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+.steel {
+  background-color: #f0f3f6;
+}
+
+.dark {
+  background-color: #0c1f3f;
+  color: white;
+}
+
+.dark a {
+  color: white;
+}
+
+/* shows only when someone reaches it with the Tab key */
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 30;
+  padding: 12px;
+  background-color: white;
+}
+
+/* ===== Menu and the small bearing that rolls as you scroll ===== */
+#menu {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: white;
+  border-bottom: 3px solid #0c1f3f;
+}
+
+#menu .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+#shop-name {
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 14px 0;
+}
+
+#menu nav a {
+  display: inline-block;
+  padding: 18px 12px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+#menu nav a:hover, #menu nav a.active {
+  color: #1747a6;
+}
+
+#menu nav a.active {
+  font-weight: 700;
+}
+
+#roller {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+/* ===== Buttons ===== */
+.button {
+  display: inline-block;
+  padding: 15px 26px;
+  margin: 0 8px 10px 0;
+  border: 2px solid #0c1f3f;
+  background-color: white;
+  color: #0c1f3f;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.button:hover {
+  background-color: #0c1f3f;
+  color: white;
+}
+
+.button-main {
+  background-color: #1747a6;
+  border-color: #1747a6;
+  color: white;
+}
+
+.dark .button {
+  border-color: white;
+}
+
+/* on dark blue the main button turns yellow */
+.dark .button-main {
+  background-color: #ffcf1a;
+  border-color: #ffcf1a;
+  color: #0c1f3f;
+}
+
+/* ===== Home: the bearing rolls in along the floor line ===== */
+#hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffcf1a;
+  height: 640px;
+  border-bottom: 3px solid #0c1f3f;
+}
+
+#hero .wrap {
+  position: relative;
+  padding-top: 92px;
+}
+
+#hero h1 {
+  font-size: 172px;
+  line-height: 0.86;
+  margin-bottom: 26px;
+}
+
+#hero p {
+  font-size: 22px;
+  max-width: 440px;
+}
+
+#hero-bearing {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 500px;
+  height: 500px;
+  margin-left: 90px;
+}
+
+/* ===== Brands line ===== */
+#brands {
+  padding: 34px 0;
+}
+
+#brands .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 48px;
+}
+
+#brands strong {
+  color: #ffcf1a;
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-size: 38px;
+}
+
+/* ===== Parts of a bearing, they slide apart on scroll ===== */
+#parts {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#parts text {
+  font-family: "Barlow", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: #0c1f3f;
+}
+
+#parts-hint {
+  margin: 8px auto 0 auto;
+  text-align: center;
+}
+
+/* ===== Three-wheeler ===== */
+#auto-area {
+  display: flex;
+  gap: 56px;
+  align-items: center;
+}
+
+#auto {
+  flex: 1.5;
+  overflow: hidden;
+}
+
+#auto svg {
+  display: block;
+  width: 100%;
+}
+
+#auto-text {
+  flex: 1;
+}
+
+.spot {
+  display: block;
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-top: 2px solid #0c1f3f;
+  background: none;
+  color: #0c1f3f;
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.spot:hover, .spot[aria-expanded="true"] {
+  color: #1747a6;
+}
+
+.spot-info {
+  display: none;
+}
+
+.spot-info.open {
+  display: block;
+}
+
+/* a bearing appears in the place that was chosen */
+.marker {
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.3s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marker.on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#whole-auto {
+  margin-top: 16px;
+}
+
+#whole-auto[hidden] {
+  display: none;
+}
+
+/* ===== LAKS and the steel balls ===== */
+#laks {
+  position: relative;
+  overflow: hidden;
+  height: 560px;
+  background-color: #1747a6;
+  color: white;
+}
+
+#laks .wrap {
+  position: relative;
+  padding-top: 64px;
+}
+
+#laks h2 {
+  font-size: 200px;
+  line-height: 0.8;
+  color: #ffcf1a;
+  margin-bottom: 28px;
+}
+
+#laks p {
+  font-size: 24px;
+}
+
+/* a real 3D box: five flat faces turned and moved into place */
+#laks-box {
+  --size: 360px;
+  --deep: 110px;
+  position: absolute;
+  right: 10%;
+  bottom: 14px;
+  width: var(--size);
+  height: var(--size);
+  perspective: 1300px;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+
+#cube {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-7deg) rotateY(-28deg);
+}
+
+.face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  background-color: #1d3796;
+}
+
+.front { transform: translateZ(calc(var(--deep) / 2)); }
+
+.back {
+  transform: rotateY(180deg) translateZ(calc(var(--deep) / 2));
+  border: 14px solid #1d3796;
+  background-color: #f0d526;
+}
+
+.left, .right {
+  width: var(--deep);
+  left: calc((var(--size) - var(--deep)) / 2);
+  border: 10px solid #1d3796;
+  background-color: #dcc120;
+}
+
+.left { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+.right { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+
+.top {
+  height: var(--deep);
+  top: calc((var(--size) - var(--deep)) / 2);
+  border: 10px solid #1d3796;
+  background-color: #f7e04a;
+  transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
+}
+
+/* waits above the section, then lands */
+#laks-box.waiting:not(.reached) {
+  transform: translateY(-680px);
+}
+
+/* ===== Boxes on a shelf ===== */
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  row-gap: 40px;
+  margin-top: 36px;
+}
+
+.box {
+  width: calc(33.3% - 16px);
+  margin: 0;
+  background-color: white;
+  border-bottom: 10px solid #0c1f3f;
+  overflow: hidden;
+}
+
+.box img {
+  display: block;
+  width: 78%;
+  height: auto;
+  margin: 0 auto;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.box figcaption {
+  padding: 12px 16px;
+  background-color: #ffcf1a;
+  font-weight: 700;
+}
+
+/* each box is pushed along the shelf into its place */
+.box.waiting:not(.reached) img {
+  transform: translateX(130%);
+}
+
+.box:hover img {
+  transform: scale(1.06);
+}
+
+.box:nth-child(3n + 2) img { transition-delay: 0.12s; }
+.box:nth-child(3n) img { transition-delay: 0.24s; }
+
+#tray {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== Two columns ===== */
+.columns {
+  display: flex;
+  gap: 64px;
+}
+
+.columns > div {
+  flex: 1;
+}
+
+/* ===== Page title on inside pages ===== */
+.title .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffcf1a;
+  border-bottom: 3px solid #0c1f3f;
+  padding: 80px 0 64px 0;
+}
+
+.title p {
+  font-size: 22px;
+  margin: 18px 0 0 0;
+}
+
+.title .bearing {
+  position: absolute;
+  right: 6%;
+  bottom: 0;
+  width: 230px;
+  height: 230px;
+}
+
+/* ===== About: the year the shop opened ===== */
+#since {
+  background-color: #1747a6;
+  color: white;
+  padding: 72px 0;
+}
+
+#since .wrap {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+#since strong {
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-size: 220px;
+  line-height: 0.8;
+  color: #ffcf1a;
+}
+
+/* the year rolls like the numbers on a meter */
+.digit {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.strip {
+  display: block;
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.strip i {
+  display: block;
+  height: 1em;
+  font-style: normal;
+}
+
+.strip[data-digit="1"] { transform: translateY(-10%); }
+.strip[data-digit="9"] { transform: translateY(-90%); }
+.strip[data-digit="5"] { transform: translateY(-50%); }
+#year.waiting:not(.reached) .strip { transform: translateY(0); }
+
+#since p {
+  font-size: 26px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ===== Product list ===== */
+.product {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  padding: 34px 0;
+  border-top: 2px solid #0c1f3f;
+}
+
+.product svg {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: #f0f3f6;
+}
+
+/* the rings and the roller come together */
+.product svg .top, .product svg .middle, .product svg .bottom {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product svg.waiting .top { transform: translateY(-80px); }
+.product svg.waiting .middle { transform: translateX(-200px); }
+.product svg.waiting .bottom { transform: translateY(80px); }
+
+.product svg.reached .top,
+.product svg.reached .middle,
+.product svg.reached .bottom { transform: none; }
+
+.product p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Finder ===== */
+#finder {
+  display: flex;
+  gap: 64px;
+  align-items: flex-start;
+}
+
+#finder form, #finder-result {
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  border: 2px solid #0c1f3f;
+  border-radius: 0;
+  background-color: white;
+  color: #0c1f3f;
+  font-family: inherit;
+  font-size: 18px;
+}
+
+.sizes {
+  display: flex;
+  gap: 16px;
+}
+
+.sizes div {
+  flex: 1;
+}
+
+.or {
+  font-weight: 600;
+  margin: 10px 0 20px 0;
+}
+
+#finder-result {
+  background-color: #f0f3f6;
+  padding: 32px;
+  min-height: 480px;
+}
+
+#finder-result svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 24px auto;
+}
+
+/* a new result rolls in, then its sizes show */
+.rolls {
+  animation: roll-in 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sizes-in {
+  animation: show 0.3s 0.6s both;
+}
+
+@keyframes roll-in {
+  from { transform: translateX(-320px) rotate(-300deg); }
+  to { transform: none; }
+}
+
+@keyframes show {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#finder-result {
+  overflow: hidden;
+}
+
+#finder-result table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+
+#finder-result td {
+  padding: 10px 0;
+  border-top: 1px solid #a9b4c2;
+}
+
+#finder-result td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+.error {
+  color: #b3260d;
+  font-weight: 600;
+}
+
+/* ===== Contact ===== */
+.big-number {
+  display: inline-block;
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  margin-bottom: 22px;
+}
+
+.big-number:hover {
+  color: #1747a6;
+}
+
+#map {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: none;
+}
+
+#footer {
+  padding: 56px 0;
+}
+
+#footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+#footer p {
+  margin: 0;
+}
+
+/* says if the shop is open right now */
+.open-now {
+  font-weight: 700;
+}
+
+/* call and WhatsApp bar, only on phones */
+#quick {
+  display: none;
+}
+
+/* ===== Tablets ===== */
+@media (max-width: 1000px) {
+  #hero h1 {
+    font-size: 128px;
+  }
+
+  #hero-bearing {
+    width: 400px;
+    height: 400px;
+    margin-left: 0;
+  }
+
+  #hero p {
+    max-width: 320px;
+  }
+
+  #auto-area, #finder {
+    gap: 32px;
+  }
+
+  #menu nav a {
+    padding: 18px 8px;
+  }
+}
+
+/* ===== Phones ===== */
+@media (max-width: 720px) {
+  body {
+    font-size: 18px;
+  }
+
+  h1 {
+    font-size: 68px;
+  }
+
+  h2 {
+    font-size: 48px;
+  }
+
+  .wrap {
+    padding: 0 20px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  #menu {
+    position: static;
+  }
+
+  #menu .wrap {
+    display: block;
+    padding-bottom: 8px;
+  }
+
+  #quick {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 19;
+    border-top: 3px solid #0c1f3f;
+  }
+
+  #quick a {
+    flex: 1;
+    padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+    background-color: #1747a6;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  #quick a + a {
+    background-color: #ffcf1a;
+    color: #0c1f3f;
+  }
+
+  #footer {
+    padding-bottom: 130px;
+  }
+
+  /* on phones the small bearing rolls along the top of that bar */
+  #roller {
+    position: fixed;
+    bottom: calc(59px + env(safe-area-inset-bottom));
+    z-index: 20;
+    width: 28px;
+    height: 28px;
+  }
+
+  #shop-name {
+    display: block;
+    padding: 10px 0 0 0;
+  }
+
+  #menu nav {
+    margin-left: -6px;
+  }
+
+  #menu nav a {
+    padding: 8px 6px;
+    font-size: 16px;
+  }
+
+  #hero {
+    height: 890px;
+  }
+
+  #hero .wrap {
+    padding-top: 48px;
+  }
+
+  #hero h1 {
+    font-size: 27vw;
+  }
+
+  #hero p {
+    max-width: none;
+    font-size: 20px;
+  }
+
+  #hero-bearing {
+    width: 280px;
+    height: 280px;
+    margin-left: -105px;
+  }
+
+  #parts text {
+    font-size: 21px;
+  }
+
+  #auto-area, #finder, .columns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .columns {
+    gap: 40px;
+  }
+
+  .title {
+    padding: 48px 0 150px 0;
+  }
+
+  .title .bearing {
+    width: 130px;
+    height: 130px;
+  }
+
+  #since .wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  #since strong {
+    font-size: 150px;
+  }
+
+  #since p {
+    font-size: 21px;
+  }
+
+  .shelf {
+    column-gap: 14px;
+    row-gap: 24px;
+  }
+
+  .box {
+    width: calc(50% - 7px);
+  }
+
+  .box img {
+    width: 94%;
+  }
+
+  #laks-box {
+    --size: 210px;
+    --deep: 66px;
+    right: 34px;
+  }
+
+  #laks {
+    height: 680px;
+  }
+
+  #laks h2 {
+    font-size: 130px;
+  }
+
+  #laks p {
+    font-size: 20px;
+  }
+
+  .product {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .product svg {
+    width: 100%;
+  }
+
+  .big-number {
+    font-size: 40px;
+  }
+
+  #finder-result {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
